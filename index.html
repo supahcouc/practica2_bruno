@@ -65,11 +65,21 @@
     .temp-value span { color: #a9bdd7; font-size: .43em; letter-spacing: -2px; vertical-align: 18px; margin-left: 5px; }
     .temp-label { color: var(--muted); font-size: 12px; margin-top: 12px; }
     .temp-label strong { color: var(--text); font-weight: 550; }
-    .gauge-wrap { position: relative; width: 170px; height: 170px; flex: 0 0 170px; display: grid; place-items: center; }
-    .gauge { --progress: 40%; width: 162px; height: 162px; border-radius: 50%; background: conic-gradient(from 220deg, var(--cyan) 0%, var(--blue) var(--progress), rgba(132, 156, 188, .12) var(--progress), rgba(132, 156, 188, .12) 78%, transparent 78%); mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px)); transform: rotate(0deg); }
-    .gauge-center { position: absolute; text-align: center; }
-    .gauge-center strong { display: block; font-size: 22px; }
-    .gauge-center small { color: var(--muted); font-size: 10px; }
+
+    /* Termómetro vertical */
+    .thermometer-wrap { width: 164px; height: 190px; flex: 0 0 164px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .thermometer { --level: 48%; position: relative; width: 86px; height: 178px; }
+    .thermo-scale { position: absolute; right: 5px; top: 17px; height: 124px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; color: #7f94ae; font-size: 8px; }
+    .thermo-scale span { position: relative; padding-right: 8px; }
+    .thermo-scale span::after { content: ""; position: absolute; right: 0; top: 50%; width: 5px; height: 1px; background: #536982; }
+    .thermo-track { position: absolute; left: 24px; top: 0; width: 24px; height: 178px; border-radius: 14px; background: rgba(132,156,188,.13); border: 1px solid rgba(165,190,220,.16); overflow: visible; }
+    .thermo-tube { position: absolute; left: 5px; top: 7px; bottom: 20px; width: 12px; border-radius: 8px 8px 3px 3px; background: rgba(7,14,27,.62); overflow: hidden; }
+    .thermo-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--level); border-radius: 7px 7px 2px 2px; background: linear-gradient(to top, #54a9ff 0%, #45d6d1 55%, #ffbd5b 82%, #ff6d78 100%); box-shadow: 0 0 16px rgba(69,214,209,.28); transition: height .35s ease, background .25s; }
+    .thermo-bulb { position: absolute; left: 13px; bottom: 0; width: 46px; height: 46px; border-radius: 50%; background: rgba(132,156,188,.13); border: 1px solid rgba(165,190,220,.16); }
+    .thermo-bulb::after { content: ""; position: absolute; left: 7px; top: 7px; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(145deg, #77f3c5, #45bde0); box-shadow: 0 0 18px rgba(69,214,209,.28); }
+    .thermometer.hot .thermo-fill { background: linear-gradient(to top, #45d6d1, #ffbd5b 70%, #ff6d78); }
+    .thermometer.hot .thermo-bulb::after { background: linear-gradient(145deg, #ffbd5b, #ff6d78); box-shadow: 0 0 18px rgba(255,109,120,.35); }
+
     .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 17px; }
     .mini-stat { padding: 0 12px; border-right: 1px solid var(--line); }
     .mini-stat:first-child { padding-left: 0; }
@@ -133,7 +143,7 @@
     .alert-banner { display: none; margin: -7px 0 17px; padding: 11px 13px; border: 1px solid rgba(255,109,120,.25); background: rgba(255,109,120,.08); color: #ffabb1; border-radius: 10px; font-size: 11px; }
     .alert-banner.show { display: block; }
     @media (max-width: 900px) { .app { padding: 23px 20px 32px; } .layout { grid-template-columns: 1fr; } .side-stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } .lower-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 600px) { .app { padding: 18px 14px 28px; } .topbar { margin-bottom: 25px; } .clock { display: none; } .heading { align-items: start; } .heading .outline-btn { padding: 9px 10px; white-space: nowrap; } .main-card { padding: 18px; } .temperature-row { gap: 8px; padding: 30px 0 22px; } .temp-value { font-size: 65px; letter-spacing: -5px; } .gauge-wrap { width: 118px; height: 118px; flex-basis: 118px; } .gauge { width: 112px; height: 112px; } .gauge-center strong { font-size: 17px; } .mini-stat { padding: 0 8px; } .mini-stat strong { font-size: 11px; } .side-stack { grid-template-columns: 1fr; } .explanation { grid-template-columns: 1fr; } .flow { margin-top: 5px; } }
+    @media (max-width: 600px) { .app { padding: 18px 14px 28px; } .topbar { margin-bottom: 25px; } .clock { display: none; } .heading { align-items: start; } .heading .outline-btn { padding: 9px 10px; white-space: nowrap; } .main-card { padding: 18px; } .temperature-row { gap: 8px; padding: 24px 0 18px; } .temp-value { font-size: 65px; letter-spacing: -5px; } .thermometer-wrap { width: 110px; flex-basis: 110px; transform: scale(.82); transform-origin: right center; } .mini-stat { padding: 0 8px; } .mini-stat strong { font-size: 11px; } .side-stack { grid-template-columns: 1fr; } .explanation { grid-template-columns: 1fr; } .flow { margin-top: 5px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
@@ -163,7 +173,13 @@
           <div class="card-head"><div><div class="card-title">Temperatura del proceso</div><div class="card-meta" style="margin-top:5px">Sensor térmico · Zona de producción A</div></div><div class="live-label"><span class="dot"></span> En vivo</div></div>
           <div class="temperature-row">
             <div><div class="temp-value" id="tempValue">24.0<span>°C</span></div><div class="temp-label">Lectura actual &nbsp;·&nbsp; <strong id="readingState">Dentro del rango</strong></div></div>
-            <div class="gauge-wrap" aria-label="Indicador visual de temperatura"><div class="gauge" id="gauge"></div><div class="gauge-center"><strong id="gaugeTemp">24°</strong><small>RANGO 0–50 °C</small></div></div>
+            <div class="thermometer-wrap" role="img" aria-label="Termómetro que muestra la temperatura actual">
+              <div class="thermometer" id="thermometer">
+                <div class="thermo-scale"><span>50°</span><span>40°</span><span>30°</span><span>20°</span><span>10°</span><span>0°</span></div>
+                <div class="thermo-track"><div class="thermo-tube"><div class="thermo-fill" id="thermoFill"></div></div></div>
+                <div class="thermo-bulb"></div>
+              </div>
+            </div>
           </div>
           <div class="mini-stats">
             <div class="mini-stat"><span>Umbral configurado</span><strong id="thresholdStat">28.0 °C</strong></div>
@@ -272,8 +288,9 @@
         const critical = temperature > threshold + 5;
         tempValue.innerHTML = `${temperature.toFixed(1)}<span>°C</span>`;
         $('sliderOutput').textContent = `${temperature.toFixed(1)} °C`;
-        $('gaugeTemp').textContent = `${temperature.toFixed(0)}°`;
-        $('gauge').style.setProperty('--progress', `${Math.min(78, Math.max(0, temperature / 50 * 78))}%`);
+        $('thermoFill').style.height = `${Math.min(100, Math.max(0, temperature / 50 * 100))}%`;
+        $('thermometer').classList.toggle('hot', temperature > threshold);
+        $('thermometer').setAttribute('aria-label', `Termómetro: ${temperature.toFixed(1)} grados Celsius`);
         $('thresholdStat').textContent = `${threshold.toFixed(1)} °C`;
         $('lastReading').textContent = timeString();
         $('coolingStat').textContent = cooling ? 'Activa' : 'Inactiva';
@@ -315,7 +332,6 @@
       function tick() {
         $('clock').textContent = timeString();
         if (!paused) {
-          // La planta simulada recibe pequeñas variaciones; el enfriamiento reduce la temperatura.
           const drift = (Math.random() - .46) * .65;
           temperature = Math.min(50, Math.max(0, temperature + (temperature > threshold ? -0.55 + drift : drift)));
           slider.value = temperature;
